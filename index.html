@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kim Lu</title>
+<meta name="description" content="I'm Kim, a growth marketer at Vizcom, previously Voiceflow. I build programs and loops that help companies scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=IBM+Plex+Mono:wght@400&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf8f4;
+    --ink: #141414;
+    --muted: #9a958f;
+    --rule: #1d1d1d;
+    --tile: #ece8e2;
+    --todo: #fff1a8;
+    --gutter: clamp(16px, 4vw, 51px);
+    --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --cat: "Anonymous Pro", ui-monospace, Menlo, monospace;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  /* Land nav jumps just below the sticky header (height set by script below) */
+  #work, #about, #contact { scroll-margin-top: calc(var(--header-h, 90px) + 20px); }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 28px var(--gutter) 20px;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 10;
+  }
+  .wordmark, nav a {
+    font-size: clamp(30px, 4.6vw, 59px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  nav { display: flex; gap: clamp(16px, 3vw, 38px); }
+  nav a { transition: color .15s; }
+  nav a:hover, nav a.active { color: var(--muted); }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 435fr 704fr;
+    gap: clamp(20px, 3vw, 38px);
+    align-items: start;
+    padding: clamp(48px, 9vw, 131px) var(--gutter) clamp(0px, 8vw, 110px);
+  }
+  .hero img { width: 100%; aspect-ratio: 435 / 254; object-fit: cover; }
+  .hero p {
+    font-size: clamp(22px, 2.6vw, 33px);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    max-width: 704px;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Work */
+  .company {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: clamp(56px, 8vw, 102px) var(--gutter) 14px;
+  }
+  .company h2 {
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 4vw, 51px);
+    border-top: 1px solid var(--rule);
+    margin: 0 var(--gutter);
+    padding: 16px 0;
+  }
+  .text { display: flex; flex-direction: column; min-height: 100%; }
+  .project h3 {
+    font-weight: 400;
+    font-size: clamp(22px, 2vw, 25.6px);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .project h3 .cat, .card h3 .cat {
+    font-family: var(--cat);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-left: 14px;
+    white-space: nowrap;
+  }
+  .project .line { margin-top: 4px; }
+
+  /* Doodle trigger: opens a card (button) or links out (a). The whole row is clickable. */
+  .project { position: relative; }
+  .go {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  .go::after { content: ""; position: absolute; inset: 0; } /* stretch click area over the row */
+  .go:focus-visible { outline: none; }
+  .go:focus-visible .doodle { outline: 2px solid var(--ink); outline-offset: 8px; border-radius: 50%; }
+  .doodle {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    background: var(--doodle) center / contain no-repeat;
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  /* On hover the doodle just tilts and lifts a little */
+  .project:hover .doodle, .go:focus-visible .doodle { transform: rotate(-6deg) translateY(-2px); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Pop-up card */
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog.card {
+    margin: auto;
+    padding: 0;
+    width: min(640px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    color: var(--ink);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  dialog.card[open] { animation: pop .35s cubic-bezier(.34, 1.56, .64, 1); }
+  dialog.card::backdrop { background: rgba(20, 20, 20, .45); }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) rotate(-1.5deg) scale(.97); } to { opacity: 1; transform: none; } }
+  .card-inner { position: relative; padding: clamp(20px, 3.4vw, 36px); padding-top: 72px; }
+  .card-inner > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 20px; }
+  .card h3 { font-weight: 400; font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.03em; line-height: 1.15; }
+  .card .line { margin-top: 4px; }
+  .close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    cursor: pointer;
+    background: url("images/doodle-close.svg") center / contain no-repeat;
+    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  .close:hover { transform: rotate(90deg); }
+  .close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .card-inner:focus { outline: none; }
+  .visit {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .doodle, .close { transition: none; }
+    dialog.card[open] { animation: none; }
+  }
+
+  .more { padding: 24px 0 0; max-width: 560px; }
+  .more .label { display: block; margin: 18px 0 4px; }
+  .more .label:first-child { margin-top: 0; }
+  .todo { background: var(--todo); padding: 0 3px; }
+
+  .tile {
+    aspect-ratio: 16 / 10;
+    background: var(--tile);
+    overflow: hidden;
+  }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* About + contact */
+  .section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 4vw, 51px);
+    margin: clamp(72px, 10vw, 128px) var(--gutter) 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .section h2 {
+    font-weight: 400;
+    font-size: clamp(30px, 4.6vw, 59px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .section p { font-size: clamp(18px, 1.6vw, 20.5px); line-height: 1.4; max-width: 560px; }
+  .section p + p { margin-top: 1.4em; }
+  /* About: big words like the intro, a waving hand as the sign-off, photo full width below */
+  #about p {
+    font-size: clamp(22px, 2.6vw, 33px);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    max-width: 640px;
+  }
+  #about p + p { margin-top: 1em; }
+  .nowrap { white-space: nowrap; }
+  .about-photo { width: 100%; aspect-ratio: 435 / 265; object-fit: cover; margin-top: 32px; }
+  /* Waving hand: waves on hover (or tap) */
+  .wave {
+    display: inline-block;
+    width: 1.6em;
+    vertical-align: -0.35em;
+    margin: -0.5em 0 -0.3em .15em; /* keep the last line at normal line spacing */
+    transform-origin: 40% 92%;
+    cursor: pointer;
+  }
+  .wave:hover, .wave:active { animation: wave 1.2s ease-in-out; }
+  @keyframes wave {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(16deg); }
+    30% { transform: rotate(-10deg); }
+    45% { transform: rotate(14deg); }
+    60% { transform: rotate(-6deg); }
+    75% { transform: rotate(8deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .wave:hover, .wave:active { animation: none; } }
+
+  .links { display: flex; flex-direction: column; gap: 6px; }
+  .links a {
+    font-size: clamp(24px, 2.6vw, 33px);
+    letter-spacing: -0.03em;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+  }
+  .links a:hover { border-bottom-color: var(--ink); }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding: clamp(72px, 10vw, 128px) var(--gutter) 28px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 760px) {
+    header { padding-top: 16px; padding-bottom: 12px; }
+    .wordmark, nav a { font-size: 26px; }
+    nav { gap: 18px; }
+    .hero { grid-template-columns: 1fr; }
+    .project h3 .cat, .card h3 .cat { display: block; margin: 4px 0 0; font-size: 16px; }
+    .project, .section { grid-template-columns: 1fr; }
+    .tile { order: -1; }
+    .go { padding-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="#top" id="top">Kim Lu</a>
+  <nav>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="images/hero.jpg" alt="Kim chatting with guests at a Vizcom event">
+    <p>I’m Kim, a growth marketer at Vizcom, previously Voiceflow. Equipped with big ideas and terrible eyesight, I build programs and loops that help companies scale.</p>
+  </section>
+
+  <div id="work">
+
+    <!-- ============ VIZCOM ============ -->
+    <div class="company">
+      <h2>Vizcom</h2>
+      <span class="label">2025 – 2026</span>
+    </div>
+
+    <article class="project">
+      <div class="text">
+        <h3>Design Challenges <span class="cat">Community</span></h3>
+        <p class="line">Turning design ideas from our community into real, physical objects</p>
+        <button class="go" type="button" data-open="card-challenges" style="--doodle: url(images/doodle-star.svg)">
+          <span class="doodle" aria-hidden="true"></span><span class="sr">Read more about Design Challenges</span>
+        </button>
+      </div>
+      <div class="tile"><img src="images/challenges.jpg" alt="Render of a sculptural, ribbed shoe design from a Vizcom design challenge" loading="lazy"></div>
+      <dialog class="card" id="card-challenges" aria-labelledby="card-challenges-title">
+        <div class="card-inner" tabindex="-1">
+          <button class="close" type="button" data-close aria-label="Close"></button>
+          <img src="images/challenges.jpg" alt="" loading="lazy">
+          <h3 id="card-challenges-title">Design Challenges <span class="cat">Community</span></h3>
+          <p class="line">Turning design ideas from our community into real, physical objects</p>
+          <div class="more">
+            <span class="label">Challenge</span>
+            <p>Give designers a reason to try Vizcom and share their work publicly.</p>
+            <span class="label">What I did</span>
+            <p>Ran community design challenges, including Tiny Home, from teaser through finalists and winners across LinkedIn, X, Instagram and Discord. Built a dashboard tracking signups, page traffic and product activity.</p>
+            <span class="label">Result</span>
+            <p>Six challenges and counting, with hundreds of entries each (430+ for the Zellerfeld mule, 340 for Corkway cork), and winning designs produced as real, physical products.</p>
+          </div>
+          <a class="visit" href="https://vizcom.com/challenges" target="_blank" rel="noopener">See the challenges ↗</a>
+        </div>
+      </dialog>
+    </article>
+
+    <article class="project">
+      <div class="text">
+        <h3>VIP Design Dinners <span class="cat">Field Marketing</span></h3>
+        <p class="line">Hosting private dinners for design leadership</p>
+        <button class="go" type="button" data-open="card-dinners" style="--doodle: url(images/doodle-dinner.svg)">
+          <span class="doodle" aria-hidden="true"></span><span class="sr">Read more about VIP Design Dinners</span>
+        </button>
+      </div>
+      <div class="tile"><img src="images/dinners.jpg" alt="Plated desserts lined up on a table at a Vizcom design dinner" loading="lazy"></div>
+      <dialog class="card" id="card-dinners" aria-labelledby="card-dinners-title">
+        <div class="card-inner" tabindex="-1">
+          <button class="close" type="button" data-close aria-label="Close"></button>
+          <img src="images/dinners.jpg" alt="" loading="lazy">
+          <h3 id="card-dinners-title">VIP Design Dinners <span class="cat">Field Marketing</span></h3>
+          <p class="line">Hosting private dinners for design leadership</p>
+          <div class="more">
+            <span class="label">Challenge</span>
+            <p>Enterprise design leaders rarely respond to cold outreach, but they will show up for a room of peers.</p>
+            <span class="label">What I did</span>
+            <p>Ran invite-only dinners in San Francisco, Los Angeles, New York and London. Built target-account guest lists from CRM, product and enrichment data, ranked them into outreach rounds, ran multichannel invite sequences, and seated customer champions alongside prospects.</p>
+            <span class="label">Result</span>
+            <p>A repeatable playbook now running in 4 cities, with 30+ enterprise design leaders hosted so far and new sales conversations opening within days of each dinner.</p>
+          </div>
+        </div>
+      </dialog>
+    </article>
+
+    <article class="project">
+      <div class="text">
+        <h3>CPH Design Week <span class="cat">Activation</span></h3>
+        <p class="line">Sketch to Sip: For one day, Darcy’s cafe ran on a different currency: a sketch</p>
+        <a class="go" href="https://luma.com/7wk3qrp5" target="_blank" rel="noopener" style="--doodle: url(images/doodle-coffee.svg)">
+          <span class="doodle" aria-hidden="true"></span><span class="sr">Visit Sketch to Sip (opens in a new tab)</span>
+        </a>
+      </div>
+      <div class="tile"><img src="images/sketch-to-sip.jpg" alt="Sketch to Sip poster on a brick wall in Copenhagen" loading="lazy"></div>
+    </article>
+
+    <article class="project">
+      <div class="text">
+        <h3>Education Program <span class="cat">Partnerships</span></h3>
+        <p class="line">Getting the next gen of designers to use and adopt Vizcom</p>
+        <a class="go" href="https://vizcom.com/programs/students" target="_blank" rel="noopener" style="--doodle: url(images/doodle-gradcap.svg)">
+          <span class="doodle" aria-hidden="true"></span><span class="sr">Visit Education Program (opens in a new tab)</span>
+        </a>
+      </div>
+      <div class="tile"><img src="images/education.jpg" alt="Design students using Vizcom in a classroom workshop" loading="lazy"></div>
+    </article>
+
+    <!-- ============ VOICEFLOW ============ -->
+    <div class="company">
+      <h2>Voiceflow</h2>
+      <span class="label">2022 – 2025</span>
+    </div>
+
+    <article class="project">
+      <div class="text">
+        <h3>Scaling webinars <span class="cat">Content</span></h3>
+        <p class="line">Hosting webinars to help our community build AI agents on Voiceflow</p>
+        <button class="go" type="button" data-open="card-webinars" style="--doodle: url(images/doodle-mic.svg)">
+          <span class="doodle" aria-hidden="true"></span><span class="sr">Read more about Scaling webinars</span>
+        </button>
+      </div>
+      <div class="tile"><img src="images/webinars.jpg" alt="Thumbnail for the webinar “9 Tips for Starting Your AI Agency”" loading="lazy"></div>
+      <dialog class="card" id="card-webinars" aria-labelledby="card-webinars-title">
+        <div class="card-inner" tabindex="-1">
+          <button class="close" type="button" data-close aria-label="Close"></button>
+          <img src="images/webinars.jpg" alt="" loading="lazy">
+          <h3 id="card-webinars-title">Scaling webinars <span class="cat">Content</span></h3>
+          <p class="line">Hosting webinars to help our community build AI agents on Voiceflow</p>
+          <div class="more">
+            <span class="label">What I did</span>
+            <p>Produced Developer Labs, a monthly webinar series where we built AI agents live for target accounts and use cases, plus community panels like “9 Tips for Starting Your AI Agency.”</p>
+            <span class="label">Result</span>
+            <p>200+ attendees per session, and a steady source of qualified leads for Sales.</p>
+          </div>
+        </div>
+      </dialog>
+    </article>
+
+    <article class="project last">
+      <div class="text">
+        <h3>Organic UGC Growth <span class="cat">Community</span></h3>
+        <p class="line">Scaled our Discord to over 13,000 users + 100 pieces of content generated monthly</p>
+        <a class="go" href="https://community-digest.voiceflow.com/p/vf-community-digest-1-templates-open-opportunities-new-features" target="_blank" rel="noopener" style="--doodle: url(images/doodle-heart.svg)">
+          <span class="doodle" aria-hidden="true"></span><span class="sr">Visit Organic UGC Growth (opens in a new tab)</span>
+        </a>
+      </div>
+      <div class="tile"><img src="images/community.jpg" alt="Grid of community-made Voiceflow tutorial videos" loading="lazy"></div>
+    </article>
+  </div>
+
+  <section class="section" id="about">
+    <h2>About</h2>
+    <div>
+      <p>Ex-fine arts and business student turned marketer. A serial hobbyist who equal parts loves to cook and eat.</p>
+      <p>If I’m not in the kitchen, you can often find me on a mountain, throwing clay, or facetiming my dogs back <span class="nowrap">home. <img class="wave" src="images/doodle-wave.svg" alt="" aria-hidden="true"></span></p>
+      <img class="about-photo" src="images/about.jpg" alt="Kim in a blue puffer jacket outside a white barn" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact</h2>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/kimberley-lu" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://x.com/kimberley_lu" target="_blank" rel="noopener">X ↗</a>
+      <a href="https://github.com/kimlulu" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>2026</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+  // Keep anchor jumps clear of the sticky header, whatever its height on this screen.
+  const setHeaderH = () => document.documentElement.style.setProperty('--header-h', document.querySelector('header').offsetHeight + 'px');
+  setHeaderH();
+  addEventListener('resize', setHeaderH);
+
+  // Grey out the nav item for the section currently in view.
+  const links = [...document.querySelectorAll('nav a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  targets.forEach(t => t && io.observe(t));
+  // Doodle buttons open their pop-up card; close via the X, Esc, or clicking outside.
+  document.querySelectorAll('[data-open]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const d = document.getElementById(btn.dataset.open);
+      d.showModal();
+      d.querySelector('.card-inner').focus(); // start focus on the card, not the close button
+    });
+  });
+  document.querySelectorAll('dialog.card').forEach(d => {
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  });
+</script>
+</body>
+</html>

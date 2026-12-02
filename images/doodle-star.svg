@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <!-- Hand-drawn doodle. Swap this file for a scan of your own sketch any time. -->
+  <defs><filter id="crayon" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+  <g fill="none" stroke="#141414" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)">
+    <!-- one quick, lopsided stroke: up, down-right, across left, back up right -->
+    <path d="M26.9 42.6 C 27.4 30, 28.4 14, 29.8 5.2 C 31.4 14.6, 40 27, 49.6 42.2 C 37.6 37.6, 19.6 32.4, 6 28.8 C 20 21.2, 35.4 12.6, 48.8 7.6" stroke-width="2.6"/>
+    <!-- the pen lifting off: a thin, broken tail that overshoots -->
+    <path d="M48.8 7.6 C 40.4 21.6, 28.4 37.6, 18.6 50.6" stroke-width="1.2" stroke-dasharray="3.2 1.4"/>
+  </g>
+</svg>
